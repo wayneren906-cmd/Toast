@@ -19,7 +19,11 @@
       "Bash(git commit *)",
       "Bash(curl -s http://localhost:3000)",
       "Bash(awk '{print $5}')",
-      "Bash(xargs -r taskkill //F //PID)"
+      "Bash(xargs -r taskkill //F //PID)",
+      "Bash(node -e \"const m = require\\('eslint-config-next/core-web-vitals'\\); console.log\\('vitals OK, len:', m.length\\);\")",
+      "Bash(git check-ignore *)",
+      "Bash(node -e \"const m = require\\('eslint/config'\\); console.log\\('eslint/config OK:', typeof m.defineConfig, typeof m.globalIgnores\\);\")",
+      "Bash(npx wrangler *)"
     ]
   }
 }
