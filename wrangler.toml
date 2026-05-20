@@ -1,0 +1,14 @@
+name = "mindflow"
+compatibility_date = "2025-05-20"
+pages_build_output_dir = ".vercel/output/static"
+
+# TODO: After creating the D1 database, fill in the database_id
+[[d1_databases]]
+binding = "DB"
+database_name = "mindflow-db"
+database_id = "local-dev"
+
+# TODO: After creating the KV namespace, fill in the id
+[[kv_namespaces]]
+binding = "KV"
+id = "local-dev"
