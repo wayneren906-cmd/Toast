@@ -3,12 +3,37 @@ import { buildPrompt, parseAIResponse } from "@/lib/ai";
 
 export const runtime = "edge";
 
+const RATE_LIMIT_WINDOW = 60_000; // 1 minute
+const RATE_LIMIT_MAX = 10; // max requests per window
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX) return false;
+  entry.count++;
+  return true;
+}
+
 export async function POST(request: NextRequest) {
   try {
+    const ip = request.headers.get("x-forwarded-for") || request.headers.get("x-real-ip") || "unknown";
+    if (!checkRateLimit(ip)) {
+      return NextResponse.json({ error: "请求太频繁，请稍后再试" }, { status: 429 });
+    }
+
     const { topic } = await request.json() as { topic: string };
 
     if (!topic || topic.trim().length === 0) {
       return NextResponse.json({ error: "请输入主题" }, { status: 400 });
+    }
+
+    if (topic.length > 200) {
+      return NextResponse.json({ error: "主题不能超过200个字符" }, { status: 400 });
     }
 
     const apiKey = process.env.DEEPSEEK_API_KEY;

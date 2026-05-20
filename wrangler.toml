@@ -8,7 +8,7 @@ binding = "DB"
 database_name = "mindflow-db"
 database_id = "local-dev"
 
-# TODO: After creating the KV namespace, fill in the id
-[[kv_namespaces]]
-binding = "KV"
-id = "local-dev"
+# Uncomment after creating KV namespace: npx wrangler kv:namespace create "KV"
+# [[kv_namespaces]]
+# binding = "KV"
+# id = "your-kv-id-here"
