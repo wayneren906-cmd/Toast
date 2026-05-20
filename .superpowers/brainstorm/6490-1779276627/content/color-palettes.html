@@ -1,0 +1,84 @@
+<h2>选择配色方案</h2>
+<p class="subtitle">点击卡片选择你喜欢的配色方向</p>
+
+<div class="cards" data-multiselect>
+  <div class="card" data-choice="ocean" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 32px; text-align: center; background: linear-gradient(135deg, #f8faff 0%, #e8f0fe 100%);">
+      <div style="display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 12px;">
+        <div style="width: 36px; height: 36px; background: #4285F4; border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #1a73e8; border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #174ea6; border-radius: 50%;"></div>
+      </div>
+      <div style="font-weight: 700; font-size: 16px; color: #1a73e8; margin-bottom: 4px;">海洋蓝</div>
+      <div style="font-size: 13px; color: #5f6368;">Google 经典蓝</div>
+    </div>
+    <div class="card-body">
+      <p>专业可信，适合知识工具。Google 全线产品主色调，辨识度高。</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px;">
+        <span style="padding: 3px 10px; background: linear-gradient(135deg, #4285F4, #1a73e8); color: #fff; border-radius: 12px;">主色</span>
+        <span style="padding: 3px 10px; background: #e8f0fe; border-radius: 12px;">背景</span>
+        <span style="padding: 3px 10px; background: #1a1a1a; color: #fff; border-radius: 12px;">文字</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="purple" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 32px; text-align: center; background: linear-gradient(135deg, #f5f0ff 0%, #ede0ff 100%);">
+      <div style="display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 12px;">
+        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #a78bfa; border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #5b21b6; border-radius: 50%;"></div>
+      </div>
+      <div style="font-weight: 700; font-size: 16px; color: #5b21b6; margin-bottom: 4px;">紫蓝渐变</div>
+      <div style="font-size: 13px; color: #7c3aed;">当前方案</div>
+    </div>
+    <div class="card-body">
+      <p>现代创意感，AI/科技产品常用。Apple 旗下的 Clips、iMovie 等创意工具偏此方向。</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px;">
+        <span style="padding: 3px 10px; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-radius: 12px;">主色</span>
+        <span style="padding: 3px 10px; background: #f5f0ff; border-radius: 12px;">背景</span>
+        <span style="padding: 3px 10px; background: #1a1a1a; color: #fff; border-radius: 12px;">文字</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="mint" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 32px; text-align: center; background: linear-gradient(135deg, #f0fdf6 0%, #dcfce8 100%);">
+      <div style="display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 12px;">
+        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #34d399, #059669); border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #6ee7b7; border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #047857; border-radius: 50%;"></div>
+      </div>
+      <div style="font-weight: 700; font-size: 16px; color: #047857; margin-bottom: 4px;">清新薄荷绿</div>
+      <div style="font-size: 13px; color: #059669;">Apple 风格</div>
+    </div>
+    <div class="card-body">
+      <p>清新自然，Apple 健康/笔记类应用常用。给人放松、专注、高效的感受。</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px;">
+        <span style="padding: 3px 10px; background: linear-gradient(135deg, #34d399, #059669); color: #fff; border-radius: 12px;">主色</span>
+        <span style="padding: 3px 10px; background: #f0fdf6; border-radius: 12px;">背景</span>
+        <span style="padding: 3px 10px; background: #1a1a1a; color: #fff; border-radius: 12px;">文字</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="slate" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 32px; text-align: center; background: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);">
+      <div style="display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 12px;">
+        <div style="width: 36px; height: 36px; background: #1a1a1a; border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #555; border-radius: 50%;"></div>
+        <div style="width: 36px; height: 36px; background: #999; border-radius: 50%;"></div>
+      </div>
+      <div style="font-weight: 700; font-size: 16px; color: #1a1a1a; margin-bottom: 4px;">极简深空灰</div>
+      <div style="font-size: 13px; color: #555;">Apple Pro 风格</div>
+    </div>
+    <div class="card-body">
+      <p>极致克制，Mac / iPad 系统应用风格。黑白灰为主，内容为王。</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px;">
+        <span style="padding: 3px 10px; background: #1a1a1a; color: #fff; border-radius: 12px;">主色</span>
+        <span style="padding: 3px 10px; background: #f5f5f5; border-radius: 12px;">背景</span>
+        <span style="padding: 3px 10px; background: #007aff; color: #fff; border-radius: 12px;">强调</span>
+      </div>
+    </div>
+  </div>
+</div>

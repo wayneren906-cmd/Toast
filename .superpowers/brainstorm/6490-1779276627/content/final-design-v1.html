@@ -1,0 +1,124 @@
+<h2>最终设计总览</h2>
+<p class="subtitle">Cloudflare 全栈 + DeepSeek + Apple Pro 极简风格</p>
+
+<div class="section">
+  <h3>首页 — 深空灰极简</h3>
+  <div class="mockup" style="border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+    <div class="mockup-body" style="padding: 0; font-family: 'Inter', -apple-system, sans-serif; background: #fafafa;">
+      <!-- Nav -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: rgba(250,250,250,0.85); backdrop-filter: blur(20px); border-bottom: 0.5px solid rgba(0,0,0,0.08);">
+        <div style="font-weight: 700; font-size: 18px; color: #1a1a1a; letter-spacing: -0.3px;">MindFlow</div>
+        <div style="display: flex; gap: 20px; align-items: center; font-size: 14px; color: #666;">
+          <span>我的导图</span>
+          <span style="padding: 7px 16px; background: #1a1a1a; color: #fff; border-radius: 20px; font-weight: 500; font-size: 13px;">登录</span>
+        </div>
+      </div>
+      <!-- Hero -->
+      <div style="max-width: 640px; margin: 0 auto; padding: 80px 32px 60px; text-align: center;">
+        <div style="font-size: 13px; font-weight: 600; color: #007aff; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px;">AI 驱动的思维导图工具</div>
+        <h1 style="font-size: 48px; font-weight: 700; letter-spacing: -1px; margin: 0 0 12px; color: #1a1a1a; line-height: 1.1;">
+          让想法<span style="color: #007aff;">自动成形</span>
+        </h1>
+        <p style="font-size: 17px; color: #888; margin: 0 0 36px; font-weight: 400; line-height: 1.6;">
+          输入主题，一键生成结构化的思维导图。<br>无需手绘，只需输入想法。
+        </p>
+        <!-- 输入区 -->
+        <div style="display: flex; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);">
+          <input type="text" placeholder="输入任何主题，例如：碳中和路径" style="flex: 1; padding: 15px 20px; border: none; font-size: 15px; outline: none; font-family: inherit; background: transparent;">
+          <button style="padding: 15px 28px; background: #007aff; color: #fff; border: none; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; letter-spacing: -0.2px;">生成</button>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 14px;">
+          <span style="padding: 5px 12px; font-size: 12px; color: #888; cursor: pointer;">📄 文档导入</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>生成的导图展示页</h3>
+  <div class="mockup" style="border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+    <div class="mockup-body" style="padding: 0; background: #fff;">
+      <!-- 顶部工具栏 -->
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 0.5px solid rgba(0,0,0,0.08); background: #fafafa;">
+        <div style="font-weight: 600; font-size: 14px; color: #1a1a1a;">碳中和实施路径</div>
+        <div style="display: flex; gap: 8px;">
+          <button class="mock-button" style="padding: 6px 14px; font-size: 13px; background: #fff; border: 0.5px solid #ddd; border-radius: 8px; color: #555;">🖼 PNG</button>
+          <button class="mock-button" style="padding: 6px 14px; font-size: 13px; background: #fff; border: 0.5px solid #ddd; border-radius: 8px; color: #555;">📄 PDF</button>
+          <button class="mock-button" style="padding: 6px 14px; font-size: 13px; background: #007aff; color: #fff; border: none; border-radius: 8px;">💾 保存</button>
+        </div>
+      </div>
+      <!-- 导图区域 -->
+      <div class="mock-content" style="min-height: 320px; display: flex; align-items: center; justify-content: center; background: #fff; position: relative;">
+        <div style="text-align: center; padding: 40px;">
+          <div class="placeholder" style="width: 500px; height: 240px; background: #fafafa; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            <span style="font-size: 28px; margin-bottom: 8px;">🧠</span>
+            <span style="color: #999; font-size: 14px;">交互式思维导图区域</span>
+            <span style="color: #bbb; font-size: 12px; margin-top: 4px;">支持缩放、拖拽、节点展开/折叠</span>
+          </div>
+        </div>
+        <!-- 缩放控件 -->
+        <div style="position: absolute; bottom: 16px; right: 20px; display: flex; gap: 4px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden;">
+          <span style="padding: 8px 12px; font-size: 14px; cursor: pointer; color: #555;">−</span>
+          <span style="padding: 8px 4px; font-size: 13px; color: #888;">100%</span>
+          <span style="padding: 8px 12px; font-size: 14px; cursor: pointer; color: #555;">+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>页面流程</h3>
+  <div style="display: flex; gap: 12px; align-items: center; justify-content: center; padding: 24px; font-size: 14px;">
+    <div style="padding: 12px 20px; background: #1a1a1a; color: #fff; border-radius: 12px; text-align: center;">
+      <div style="font-weight: 600;">🏠 首页</div>
+      <div style="font-size: 12px; opacity: 0.7;">输入主题</div>
+    </div>
+    <span style="color: #ccc; font-size: 18px;">→</span>
+    <div style="padding: 12px 20px; background: #f0f0f0; border-radius: 12px; text-align: center;">
+      <div style="font-weight: 600;">⏳ 生成中</div>
+      <div style="font-size: 12px; color: #888;">流式加载</div>
+    </div>
+    <span style="color: #ccc; font-size: 18px;">→</span>
+    <div style="padding: 12px 20px; background: #f0f0f0; border-radius: 12px; text-align: center;">
+      <div style="font-weight: 600;">🧠 浏览</div>
+      <div style="font-size: 12px; color: #888;">交互查看</div>
+    </div>
+    <span style="color: #ccc; font-size: 18px;">→</span>
+    <div style="padding: 12px 20px; background: #f0f0f0; border-radius: 12px; text-align: center;">
+      <div style="font-weight: 600;">📥 导出</div>
+      <div style="font-size: 12px; color: #888;">PNG / PDF</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>技术栈确认</h3>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">框架</td><td style="padding: 10px;">Next.js (App Router)</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">部署</td><td style="padding: 10px;">Cloudflare Pages + Workers</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">数据库</td><td style="padding: 10px;">Cloudflare D1 (SQLite)</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">存储</td><td style="padding: 10px;">Cloudflare KV + R2</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">AI</td><td style="padding: 10px;">DeepSeek API（流式输出）</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">认证</td><td style="padding: 10px;">简易 JWT（可选登录）</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">导图渲染</td><td style="padding: 10px;">D3.js / 自研 SVG 渲染</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; font-weight: 600;">风格</td><td style="padding: 10px;">Apple Pro 极简深空灰 + SF 蓝强调</td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,91 @@
+<h2>系统架构总览</h2>
+<p class="subtitle">Next.js + Supabase + Cloudflare Pages 部署</p>
+
+<div class="section">
+  <h3>架构图</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 14px; line-height: 2;">
+      <div style="text-align: center; padding: 12px; background: #f0f4ff; border-radius: 8px; margin-bottom: 16px;">
+        🌐 Cloudflare Pages（托管 Next.js 全栈应用）
+      </div>
+      <div style="display: flex; gap: 16px;">
+        <div style="flex: 1; padding: 16px; background: #fafafa; border: 2px solid #e0e0e0; border-radius: 8px;">
+          <strong>🖥 前端（SSR + 静态页面）</strong><br>
+          • 首页 / 生成页 / 浏览页<br>
+          • 思维导图渲染（React 组件）<br>
+          • 导出逻辑（Canvas → 图片/PDF）
+        </div>
+        <div style="flex: 1; padding: 16px; background: #fafafa; border: 2px solid #e0e0e0; border-radius: 8px;">
+          <strong>⚡ Cloudflare Workers（API Routes）</strong><br>
+          • /api/generate → AI 调用<br>
+          • /api/mindmaps → CRUD<br>
+          • 保护 API 密钥安全
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; margin-top: 16px;">
+        <div style="flex: 1; padding: 12px; background: #e8f5e9; border-radius: 8px; text-align: center;">
+          🧠 OpenAI / Claude API<br><small>思维导图生成</small>
+        </div>
+        <div style="flex: 1; padding: 12px; background: #fff3e0; border-radius: 8px; text-align: center;">
+          🗄 Supabase<br><small>认证 + PostgreSQL + 存储</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>页面结构</h3>
+  <div class="mockup">
+    <div class="mockup-header">主界面布局 — 生成 + 浏览</div>
+    <div class="mockup-body" style="padding: 0;">
+      <!-- 顶部导航 -->
+      <div class="mock-nav" style="display: flex; justify-content: space-between; padding: 12px 20px;">
+        <span style="font-weight: bold;">🧠 MindFlow</span>
+        <span style="display: flex; gap: 16px;">
+          <span>我的导图</span>
+          <span style="color: #999;">登录</span>
+        </span>
+      </div>
+      <!-- 主内容区 -->
+      <div style="display: flex; min-height: 400px;">
+        <!-- 左侧输入区 -->
+        <div style="width: 320px; padding: 24px; border-right: 1px solid #e0e0e0; background: #fafafa;">
+          <div class="label" style="margin-bottom: 8px;">输入主题</div>
+          <input class="mock-input" placeholder="例如：机器学习入门" style="width: 100%; margin-bottom: 12px;">
+          <div class="label" style="margin-bottom: 8px;">风格</div>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <span style="padding: 4px 12px; background: #e3f2fd; border-radius: 16px; font-size: 12px;">默认</span>
+            <span style="padding: 4px 12px; background: #f5f5f5; border-radius: 16px; font-size: 12px;">商务</span>
+            <span style="padding: 4px 12px; background: #f5f5f5; border-radius: 16px; font-size: 12px;">简约</span>
+          </div>
+          <div class="label" style="margin-bottom: 8px;">深度</div>
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <span style="padding: 4px 12px; background: #f5f5f5; border-radius: 16px; font-size: 12px;">浅层</span>
+            <span style="padding: 4px 12px; background: #e3f2fd; border-radius: 16px; font-size: 12px;">适中</span>
+            <span style="padding: 4px 12px; background: #f5f5f5; border-radius: 16px; font-size: 12px;">深度</span>
+          </div>
+          <button class="mock-button" style="width: 100%;">✨ 生成思维导图</button>
+          <div style="margin-top: 16px; font-size: 12px; color: #999;">
+            <span style="text-decoration: underline;">📄 从文档导入</span>
+          </div>
+        </div>
+        <!-- 右侧导图展示区 -->
+        <div class="mock-content" style="flex: 1; display: flex; align-items: center; justify-content: center; background: #fff;">
+          <div style="text-align: center;">
+            <div class="placeholder" style="width: 300px; height: 200px; display: flex; align-items: center; justify-content: center; background: #f9f9f9; border: 2px dashed #ddd; border-radius: 8px;">
+              <span style="color: #999;">输入主题后在此处显示导图</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 底部工具栏 -->
+      <div style="padding: 8px 16px; border-top: 1px solid #e0e0e0; display: flex; gap: 16px; font-size: 13px; color: #666; background: #fafafa;">
+        <span>🔍 缩放</span>
+        <span>🖼 导出图片</span>
+        <span>📄 导出 PDF</span>
+        <span style="margin-left: auto;">💾 保存</span>
+      </div>
+    </div>
+  </div>
+</div>

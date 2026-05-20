@@ -1,0 +1,148 @@
+<h2>更新后的设计</h2>
+<p class="subtitle">去掉导出，Canvas 画布驱动 — 更像无限白板</p>
+
+<div class="section">
+  <h3>首页 — 不变</h3>
+  <div class="mockup" style="border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+    <div class="mockup-body" style="padding: 0; background: #fafafa;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: rgba(250,250,250,0.85); backdrop-filter: blur(20px); border-bottom: 0.5px solid rgba(0,0,0,0.08);">
+        <div style="font-weight: 700; font-size: 18px; color: #1a1a1a;">MindFlow</div>
+        <div style="display: flex; gap: 20px; align-items: center; font-size: 14px; color: #666;">
+          <span>我的导图</span>
+          <span style="padding: 7px 16px; background: #1a1a1a; color: #fff; border-radius: 20px; font-weight: 500; font-size: 13px;">登录</span>
+        </div>
+      </div>
+      <div style="max-width: 640px; margin: 0 auto; padding: 80px 32px 60px; text-align: center;">
+        <div style="font-size: 13px; font-weight: 600; color: #007aff; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px;">AI 驱动的思维导图工具</div>
+        <h1 style="font-size: 48px; font-weight: 700; letter-spacing: -1px; margin: 0 0 12px; color: #1a1a1a;">让想法<span style="color: #007aff;">自动成形</span></h1>
+        <p style="font-size: 17px; color: #888; margin: 0 0 36px; font-weight: 400;">输入主题，一键生成，在画布上自由浏览</p>
+        <div style="display: flex; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);">
+          <input type="text" placeholder="输入任何主题，例如：碳中和路径" style="flex: 1; padding: 15px 20px; border: none; font-size: 15px; outline: none; background: transparent;">
+          <button style="padding: 15px 28px; background: #007aff; color: #fff; border: none; font-size: 15px; font-weight: 600;">生成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>画布页 — Canvas 无限白板</h3>
+  <div class="mockup" style="border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+    <div class="mockup-body" style="padding: 0; background: #fafafa;">
+      <!-- 极简顶栏 -->
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 0.5px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.9);">
+        <div style="font-size: 14px; font-weight: 600; color: #1a1a1a;">碳中和实施路径</div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <span style="font-size: 13px; color: #007aff; font-weight: 500;">💾 保存</span>
+        </div>
+      </div>
+      <!-- Canvas 主体区域 -->
+      <div style="height: 380px; background: #fff; position: relative; overflow: hidden;">
+        <!-- 模拟 Canvas 上的导图节点 -->
+        <svg width="100%" height="100%" style="position: absolute;">
+          <defs>
+            <filter id="shadow"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.06"/></filter>
+          </defs>
+          <!-- 连接线 -->
+          <g stroke="#d0d0d0" stroke-width="1.5" fill="none">
+            <!-- 中心 → 第一层 -->
+            <path d="M 420,190 Q 370,130 320,100"/>
+            <path d="M 420,190 Q 370,170 340,190"/>
+            <path d="M 420,190 Q 370,240 330,280"/>
+            <path d="M 420,190 Q 470,130 520,100"/>
+            <path d="M 420,190 Q 470,170 500,190"/>
+            <path d="M 420,190 Q 470,240 510,280"/>
+          </g>
+          <!-- 中心节点 -->
+          <g transform="translate(420,190)">
+            <rect x="-65" y="-22" width="130" height="44" rx="22" fill="#1a1a1a" filter="url(#shadow)"/>
+            <text x="0" y="6" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" font-family="-apple-system, sans-serif">碳中和实施路径</text>
+          </g>
+          <!-- 第一层节点 -->
+          <g transform="translate(250,78)">
+            <rect x="-52" y="-18" width="104" height="36" rx="18" fill="#fff" stroke="#e0e0e0" stroke-width="0.5" filter="url(#shadow)"/>
+            <text x="0" y="5" text-anchor="middle" fill="#333" font-size="12" font-weight="500" font-family="-apple-system, sans-serif">能源转型</text>
+          </g>
+          <g transform="translate(260,172)">
+            <rect x="-52" y="-18" width="104" height="36" rx="18" fill="#fff" stroke="#e0e0e0" stroke-width="0.5" filter="url(#shadow)"/>
+            <text x="0" y="5" text-anchor="middle" fill="#333" font-size="12" font-weight="500" font-family="-apple-system, sans-serif">碳捕集技术</text>
+          </g>
+          <g transform="translate(255,262)">
+            <rect x="-52" y="-18" width="104" height="36" rx="18" fill="#fff" stroke="#e0e0e0" stroke-width="0.5" filter="url(#shadow)"/>
+            <text x="0" y="5" text-anchor="middle" fill="#333" font-size="12" font-weight="500" font-family="-apple-system, sans-serif">碳交易市场</text>
+          </g>
+          <g transform="translate(580,78)">
+            <rect x="-52" y="-18" width="104" height="36" rx="18" fill="#fff" stroke="#e0e0e0" stroke-width="0.5" filter="url(#shadow)"/>
+            <text x="0" y="5" text-anchor="middle" fill="#333" font-size="12" font-weight="500" font-family="-apple-system, sans-serif">交通电动化</text>
+          </g>
+          <g transform="translate(570,172)">
+            <rect x="-52" y="-18" width="104" height="36" rx="18" fill="#fff" stroke="#e0e0e0" stroke-width="0.5" filter="url(#shadow)"/>
+            <text x="0" y="5" text-anchor="middle" fill="#333" font-size="12" font-weight="500" font-family="-apple-system, sans-serif">绿色建筑</text>
+          </g>
+          <g transform="translate(575,262)">
+            <rect x="-52" y="-18" width="104" height="36" rx="18" fill="#fff" stroke="#e0e0e0" stroke-width="0.5" filter="url(#shadow)"/>
+            <text x="0" y="5" text-anchor="middle" fill="#333" font-size="12" font-weight="500" font-family="-apple-system, sans-serif">工业脱碳</text>
+          </g>
+        </svg>
+        <!-- 浮动缩放控件 -->
+        <div style="position: absolute; bottom: 16px; right: 16px; display: flex; gap: 1px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; border: 0.5px solid rgba(0,0,0,0.06);">
+          <span style="padding: 8px 12px; font-size: 14px; color: #1a1a1a;">−</span>
+          <span style="padding: 8px 2px; font-size: 13px; color: #888; background: #fafafa;">100%</span>
+          <span style="padding: 8px 12px; font-size: 14px; color: #1a1a1a;">+</span>
+        </div>
+        <!-- 小地图提示 -->
+        <div style="position: absolute; bottom: 16px; left: 16px; width: 80px; height: 50px; background: rgba(255,255,255,0.9); border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border: 0.5px solid rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; font-size: 11px; color: #bbb;">
+          缩略图
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Canvas 交互能力</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div style="padding: 14px 18px; background: #fafafa; border-radius: 12px;">
+      <div style="font-weight: 600; font-size: 14px; color: #1a1a1a;">🖐 拖拽画布</div>
+      <div style="font-size: 13px; color: #888;">鼠标拖拽平移白板，无限空间</div>
+    </div>
+    <div style="padding: 14px 18px; background: #fafafa; border-radius: 12px;">
+      <div style="font-weight: 600; font-size: 14px; color: #1a1a1a;">🔍 滚轮缩放</div>
+      <div style="font-size: 13px; color: #888;">平滑缩放，聚焦任意节点</div>
+    </div>
+    <div style="padding: 14px 18px; background: #fafafa; border-radius: 12px;">
+      <div style="font-weight: 600; font-size: 14px; color: #1a1a1a;">👆 节点悬停</div>
+      <div style="font-size: 13px; color: #888;">hover 高亮，显示节点详情</div>
+    </div>
+    <div style="padding: 14px 18px; background: #fafafa; border-radius: 12px;">
+      <div style="font-weight: 600; font-size: 14px; color: #1a1a1a;">📐 自动布局</div>
+      <div style="font-size: 13px; color: #888;">AI 生成后自动计算节点位置排布</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>技术要点</h3>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">画布方案</td>
+      <td style="padding: 10px;">HTML5 Canvas + requestAnimationFrame 渲染循环</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">交互</td>
+      <td style="padding: 10px;">自研 Canvas 事件系统（点击/拖拽/缩放命中检测）</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">布局算法</td>
+      <td style="padding: 10px;">力导向布局 / 树形层级布局（根据节点数量自适应）</td>
+    </tr>
+    <tr style="border-bottom: 0.5px solid rgba(0,0,0,0.06);">
+      <td style="padding: 10px; font-weight: 600;">性能</td>
+      <td style="padding: 10px;">视口裁剪（仅渲染可见节点），支持数百节点流畅交互</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; font-weight: 600;">数据格式</td>
+      <td style="padding: 10px;">AI 返回 JSON 树结构 → Canvas 解析渲染</td>
+    </tr>
+  </table>
+</div>
