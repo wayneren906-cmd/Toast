@@ -12,12 +12,15 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 function getJwtSecret(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "dev-fallback-secret";
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error("JWT_SECRET environment variable is not set");
+  }
   return new TextEncoder().encode(secret);
 }
 
 export async function signToken(payload: { userId: string; username: string }): Promise<string> {
-  return new SignJWT({ ...payload })
+  return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setExpirationTime("7d")
     .sign(getJwtSecret());
