@@ -32,7 +32,8 @@ export default function HomePage() {
       // Store in sessionStorage for the canvas page to pick up
       sessionStorage.setItem("tempMindMap", JSON.stringify(data));
       router.push("/mindmap/temp");
-    } catch {
+    } catch (err) {
+      console.error("Generate failed:", err);
       setError("网络错误，请检查连接");
       setIsLoading(false);
     }

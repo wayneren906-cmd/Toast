@@ -39,13 +39,13 @@ export function Navbar({ title, actions, showNav = true }: NavbarProps) {
       <div className="flex items-center gap-5 text-sm text-[#666]">
         {showNav && (
           <>
-            {loggedIn && <Link href="/my">我的导图</Link>}
+            {loggedIn && <Link href="/my" className="transition-colors duration-200 hover:text-apple-black">我的导图</Link>}
             {loggedIn ? (
-              <button onClick={handleLogout} className="text-sm text-[#666]">
+              <button onClick={handleLogout} className="text-sm text-[#666] transition-colors duration-200 hover:text-apple-black">
                 退出
               </button>
             ) : (
-              <Link href="/login" className="px-4 py-1.5 bg-apple-black text-white rounded-pill text-[13px] font-medium">
+              <Link href="/login" className="px-4 py-1.5 bg-apple-black text-white rounded-pill text-[13px] font-medium transition-opacity duration-200 hover:opacity-80">
                 登录
               </Link>
             )}
