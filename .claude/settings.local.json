@@ -23,7 +23,8 @@
       "Bash(node -e \"const m = require\\('eslint-config-next/core-web-vitals'\\); console.log\\('vitals OK, len:', m.length\\);\")",
       "Bash(git check-ignore *)",
       "Bash(node -e \"const m = require\\('eslint/config'\\); console.log\\('eslint/config OK:', typeof m.defineConfig, typeof m.globalIgnores\\);\")",
-      "Bash(npx wrangler *)"
+      "Bash(npx wrangler *)",
+      "Bash(npx tsc *)"
     ]
   }
 }
