@@ -25,7 +25,7 @@ export function Navbar({ title, actions, showNav = true }: NavbarProps) {
   };
 
   return (
-    <nav className="flex items-center justify-between px-5 py-2.5 bg-white/85 backdrop-blur-[20px] border-b-[0.5px] border-apple-border">
+    <nav className="flex items-center justify-between px-5 py-2.5 bg-white/72 backdrop-blur-[20px] border-b-[0.5px] border-[rgba(0,0,0,0.08)]">
       <Link href="/" className="text-lg font-bold text-apple-black tracking-[-0.3px]">
         MindFlow
       </Link>
